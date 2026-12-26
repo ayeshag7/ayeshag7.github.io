@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Ayesha Gull</title>
+<meta name="description" content="Ayesha Gull works on reliable and interpretable LLM agents: step-level reasoning verification, long-horizon agent behaviour, and financial NLP.">
+<meta property="og:title" content="Ayesha Gull">
+<meta property="og:description" content="Research on reliable and interpretable LLM agents.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F1A2B'/%3E%3Crect x='10' y='36' width='44' height='14' fill='%23FFE25A'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23ffffff'%3EAG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* Layout: a narrow rail of mono section labels on the left, content on the right.
+   The highlighter strokes in the hero are the one loud element; everything else stays quiet.
+   Light theme only, by choice: the paper figures are drawn for a white page. */
+:root {
+  --bg: #F4F6F9;
+  --surface: #FFFFFF;
+  --ink: #0F1A2B;
+  --muted: #55627A;
+  --rule: #D7DDE7;
+  --accent: #2438C9;
+  --mark: #FFE25A;
+  --ok: #0B6B45;
+  --ok-bg: #DCF2E6;
+  --wait: #7A5200;
+  --wait-bg: #FAEBC6;
+  --display: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+p { margin: 0; }
+ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+li { list-style: none; }
+img { max-width: 100%; height: auto; display: block; }
+
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+
+/* Top bar */
+.top {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 8px 24px; padding: 22px 0;
+  font-family: var(--mono); font-size: 13px; letter-spacing: 0.02em;
+}
+.top .who { color: var(--muted); }
+.top nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.top nav a { color: var(--ink); text-decoration: none; }
+.top nav a:hover { color: var(--accent); text-decoration: underline; }
+
+/* Hero */
+.hero { padding: 56px 0 64px; }
+.hero h1 {
+  margin: 0 0 28px;
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(64px, 11vw, 132px); line-height: 0.92; letter-spacing: -0.02em;
+}
+.thesis {
+  font-family: var(--display); font-size: clamp(25px, 3.1vw, 35px); line-height: 1.24;
+  max-width: 29em; text-wrap: balance;
+}
+.thesis mark {
+  color: inherit; padding: 0 0.14em; margin: 0 -0.04em;
+  background: linear-gradient(transparent 14%, var(--mark) 14%, var(--mark) 90%, transparent 90%) no-repeat left center;
+  background-size: 100% 100%;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  animation: stroke 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.thesis mark:nth-of-type(1) { animation-delay: 0.35s; }
+.thesis mark:nth-of-type(2) { animation-delay: 0.85s; }
+@keyframes stroke { from { background-size: 0% 100%; } }
+.lede { margin-top: 22px; max-width: 46em; color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.btn {
+  display: inline-block; padding: 9px 16px;
+  font-family: var(--mono); font-size: 13.5px; text-decoration: none;
+  color: var(--ink); border: 1px solid var(--ink); border-radius: 2px;
+}
+.btn:hover { background: var(--ink); color: var(--bg); }
+.btn.primary { background: var(--ink); color: var(--bg); }
+.btn.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+/* Sections */
+.section {
+  display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 40px;
+  padding: 52px 0; border-top: 1px solid var(--rule);
+}
+.section > h2 {
+  margin: 0; align-self: start; position: sticky; top: 20px;
+  font-family: var(--mono); font-weight: 500; font-size: 12.5px;
+  letter-spacing: 0.11em; text-transform: uppercase; color: var(--muted);
+}
+.intro { max-width: 40em; margin-bottom: 30px; }
+h3 { margin: 0; font-weight: 600; font-size: 17px; line-height: 1.35; }
+
+/* Papers */
+.papers { display: grid; gap: 0; }
+.paper {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 8px;
+  padding: 34px 0; border-top: 1px solid var(--rule);
+}
+.paper:first-child { border-top: 0; padding-top: 0; }
+.paper:last-child { padding-bottom: 0; }
+.paper .n { font-family: var(--mono); font-size: 14px; color: var(--muted); padding-top: 7px; }
+.paper h3 {
+  font-family: var(--display); font-weight: 400; font-size: clamp(23px, 2.6vw, 28px);
+  line-height: 1.18; text-wrap: balance; max-width: 26em;
+}
+.authors { margin-top: 8px; font-size: 15px; color: var(--muted); }
+.authors b { color: var(--ink); font-weight: 600; }
+.venue { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; font-size: 15px; }
+.pill {
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 999px; border: 1px solid var(--rule); color: var(--muted);
+  white-space: nowrap;
+}
+.pill.ok { background: var(--ok-bg); color: var(--ok); border-color: transparent; }
+.pill.wait { background: var(--wait-bg); color: var(--wait); border-color: transparent; }
+.role { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.about { margin-top: 12px; max-width: 40em; }
+.fig { margin-top: 18px; }
+.fig a {
+  display: block; background: var(--surface); border: 1px solid var(--rule); border-radius: 3px;
+  padding: 14px;
+}
+.fig a:hover { border-color: var(--accent); }
+.fig figcaption { margin-top: 8px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.stats {
+  display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 14px;
+  font-family: var(--mono); font-size: 13px; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.stats b { color: var(--ink); font-weight: 500; }
+.plinks { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-family: var(--mono); font-size: 13px; }
+
+/* Dated rows */
+.rows { display: grid; gap: 22px; }
+.row { display: grid; grid-template-columns: 158px minmax(0, 1fr); gap: 4px 20px; }
+.row .when {
+  font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.row .org { color: var(--muted); font-weight: 400; }
+.job { display: flex; align-items: center; gap: 14px; }
+.job .logo {
+  flex: none; width: 52px; height: 52px; padding: 7px;
+  display: grid; place-items: center;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 3px;
+}
+.job .logo:hover { border-color: var(--accent); }
+.job .logo img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.job + p { margin-top: 10px; }
+.row:has(.job) .when { padding-top: 17px; }
+.row p { margin-top: 5px; max-width: 40em; font-size: 16px; }
+
+/* Footer */
+.foot {
+  border-top: 1px solid var(--rule); padding: 30px 0 56px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 20px;
+  font-family: var(--mono); font-size: 13px; color: var(--muted);
+}
+
+@media (max-width: 860px) {
+  .hero { padding: 36px 0 48px; }
+  .section { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 40px 0; }
+  .section > h2 { position: static; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 18px; }
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .paper { grid-template-columns: 34px minmax(0, 1fr); }
+  .fig a { padding: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .thesis mark { animation: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <span class="who">Ayesha Gull · NLP research</span>
+    <nav aria-label="Sections">
+      <a href="#papers">Papers</a>
+      <a href="#industry">Industry</a>
+      <a href="#teaching">Teaching</a>
+      <a href="https://github.com/ayeshag7">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Introduction">
+      <div>
+        <h1>Ayesha Gull</h1>
+        <p class="thesis">I work on making LLM agents <mark>reliable</mark> in engineering, finance and healthcare, and <mark>interpretable</mark> enough to earn that trust.</p>
+        <p class="lede">My research so far covers step-level verification of reasoning and the long-horizon behavioural stability of LLM agents. Alongside it I build evidence-grounded workflows and multi-agent systems that run in production.</p>
+        <div class="links">
+          <a class="btn primary" href="mailto:ayeshaiqbal2592@gmail.com">Email</a>
+          <a class="btn" href="Ayesha_Gull_CV.pdf">CV (PDF)</a>
+          <a class="btn" href="https://github.com/ayeshag7">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="papers">
+      <h2>Papers</h2>
+      <div>
+        <p class="intro">Four papers with the NLP group at MBZUAI, two of them as co-first author. An asterisk marks equal contribution. Select a figure to see it at full size.</p>
+        <ol class="papers">
+
+          <li class="paper">
+            <span class="n">[1]</span>
+            <div>
+              <h3>EngTrace: A Symbolic Benchmark for Verifiable Process Supervision of Engineering Reasoning</h3>
+              <p class="authors"><b>A. Gull*</b>, M. U. Safder*, R. Elbadry, F. Zhang, V. Stoyanov, P. Nakov, Z. Xie</p>
+              <div class="venue">
+                <span class="pill wait">Under review</span>
+                <span>ACL Rolling Review, October 2026 cycle</span>
+                <span class="role">co-first author</span>
+              </div>
+              <p class="about">A benchmark that checks an LLM's engineering reasoning step by step, and not only its final answer. Symbolic templates generate fresh problems, each paired with a gold reasoning trace.</p>
+              <figure class="fig">
+                <a href="img/engtrace-overview.png"><img src="img/engtrace-overview.png" width="2000" height="594" alt="Diagram of the EngTrace taxonomy: chemical, electrical, civil, industrial and mechanical engineering, each divided into three domains with their topics."></a>
+                <figcaption>The benchmark's taxonomy: five engineering branches and their domains.</figcaption>
+              </figure>
+              <p class="stats"><span><b>150</b> templates</span><span><b>2,250</b> problems</span><span><b>11</b> LLMs evaluated</span></p>
+              <p class="plinks"><a href="https://arxiv.org/abs/2511.01650">arXiv:2511.01650</a></p>
+            </div>
+          </li>
+
+          <li class="paper">
+            <span class="n">[2]</span>
+            <div>
+              <h3>FinPersona-Bench: A Benchmark for Longitudinal Psychometric Stability of Autonomous Financial Agents</h3>
+              <p class="authors">M. U. Safder*, <b>A. Gull*</b>, R. Elbadry, F. Zhang, Y. Chen, X. Peng, X. Liu, P. Nakov, Z. Xie</p>
+              <div class="venue">
+                <span class="pill">Preprint</span>
+                <span>2026</span>
+                <span class="role">co-first author</span>
+              </div>
+              <p class="about">Tests whether an LLM trading agent keeps to the persona and risk mandate it was given across a long sequence of decisions.</p>
+              <figure class="fig">
+                <a href="img/finpersona-overview.png"><img src="img/finpersona-overview.png" width="2000" height="901" alt="Diagram in three parts: a synthetic market with four price scenarios and a daily observation; a trading agent given a persona, a task and a mandate, which sets a cash share each day for 200 days; and measures of how far the agent strays from its mandate."></a>
+                <figcaption>Overview: a synthetic market, a trading agent with a persona and a mandate, and the adherence measures.</figcaption>
+              </figure>
+              <p class="plinks"><a href="https://arxiv.org/abs/2606.31522">arXiv:2606.31522</a></p>
+            </div>
+          </li>
+
+          <li class="paper">
+            <span class="n">[3]</span>
+            <div>
+              <h3>FinReporting: An Agentic Workflow for Localized Reporting of Cross-Jurisdiction Financial Disclosures</h3>
+              <p class="authors">F. Zhang, M. Song, R. Elbadry, …, <b>A. Gull</b>, M. U. Safder, …, P. Nakov, Z. Xie <span>(22 authors)</span></p>
+              <div class="venue">
+                <span class="pill ok">Published</span>
+                <span>ACL 2026 System Demonstrations</span>
+              </div>
+              <p class="about">A system that turns annual filings from different countries into one standard set of financial statements. Rules do the extraction, an LLM verifies each value against the filing, and every decision is logged for audit.</p>
+              <figure class="fig">
+                <a href="img/finreporting-pipeline.png"><img src="img/finreporting-pipeline.png" width="2000" height="652" alt="Pipeline diagram with four stages: filing and identification, extraction, canonical mapping and output. Each stage has a rule-based step, an LLM guardrail step and a conditional expert review step."></a>
+                <figcaption>The pipeline: rules, an LLM guardrail and conditional expert review at each stage.</figcaption>
+              </figure>
+              <p class="stats"><span><b>3</b> jurisdictions: US, Japan, China</span><span><b>18</b> statement fields</span></p>
+              <p class="plinks">
+                <a href="https://aclanthology.org/2026.acl-demo.71/">ACL Anthology</a>
+                <a href="https://arxiv.org/abs/2604.05966">arXiv:2604.05966</a>
+                <a href="https://huggingface.co/spaces/BoomQ/FinReporting-Demo">Live demo</a>
+              </p>
+            </div>
+          </li>
+
+          <li class="paper">
+            <span class="n">[4]</span>
+            <div>
+              <h3>Herculean: An Agentic Benchmark for Financial Intelligence</h3>
+              <p class="authors">X. Peng, Z. Xie, …, <b>A. Gull</b>, M. U. Safder, …, J.-Y. Nie, S. Ananiadou <span>(63 authors)</span></p>
+              <div class="venue">
+                <span class="pill">Preprint</span>
+                <span>2026</span>
+              </div>
+              <p class="about">A benchmark that evaluates LLM agents on whole financial workflows (trading, hedging, market insights and auditing) by scoring the full trajectory, not a single response.</p>
+              <figure class="fig">
+                <a href="img/herculean-overview.png"><img src="img/herculean-overview.png" width="1704" height="948" alt="Diagram in three parts: four financial workflows (trading, hedging, market insights, auditing); a unified loop in which an agent system observes and acts in an environment to produce a trajectory; and the evaluation design across five agent architectures and six model backbones."></a>
+                <figcaption>Overview: four financial workflows, one agent and environment loop, and trajectory-level evaluation.</figcaption>
+              </figure>
+              <p class="plinks"><a href="https://arxiv.org/abs/2605.14355">arXiv:2605.14355</a></p>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="industry">
+      <h2>Industry</h2>
+      <div class="rows">
+        <div class="row">
+          <span class="when">Feb 2026 – now</span>
+          <div>
+            <div class="job">
+              <a class="logo" href="https://www.diyarme.com/" aria-label="Diyar United Company website"><img src="img/diyar-logo.svg" width="94" height="57" alt="Diyar United Company logo"></a>
+              <h3>AI/ML Engineer <span class="org">· <a href="https://www.diyarme.com/">Diyar United Company</a></span></h3>
+            </div>
+            <p>Built and deployed a multi-agent platform for enterprise procurement: seven agents from bidder qualification to RFP query resolution, plus agents for tender evaluation, HR invoice reconciliation and legal advisory. Designed the shared document-intelligence and RAG pipeline, LangGraph orchestration and Langfuse observability.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="when">Apr – Oct 2026</span>
+          <div>
+            <div class="job">
+              <a class="logo" href="https://www.confiz.com/" aria-label="Confiz website"><img src="img/confiz-logo.png" width="78" height="78" alt="Confiz logo"></a>
+              <h3>Data Engineer <span class="org">· <a href="https://www.confiz.com/">Confiz</a></span></h3>
+            </div>
+            <p>Ran production ETL/ELT pipelines on Azure Databricks for the data lake of Lebara, a mobile operator in several European markets. Owned monitoring, incident triage, root-cause analysis and data quality.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="teaching">
+      <h2>Teaching</h2>
+      <div class="rows">
+        <div class="row">
+          <span class="when">Oct 2026 – now</span>
+          <div>
+            <h3>Section Leader, <a href="https://pai.stanford.edu/">Probability for AI</a> <span class="org">· Stanford University</span></h3>
+            <p>Selected from more than 2,700 applicants to lead a weekly live section in a free six-week course with 10,000 students worldwide. Topics run from Bayes' theorem to maximum likelihood estimation as the basis for training neural networks.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="when">Apr – May 2025</span>
+          <div>
+            <h3>Section Leader, <a href="https://codeinplace.stanford.edu/">Code in Place</a> <span class="org">· Stanford University</span></h3>
+            <p>Led a weekly live section teaching Python fundamentals in a free course built on Stanford's CS106A, with more than 20,000 students worldwide.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="when">Nov 2022 – Jan 2023</span>
+          <div>
+            <h3>Teaching Assistant <span class="org">· Namal University</span></h3>
+            <p>Ran labs and graded assignments for more than 35 students in Quantitative and Computational Reasoning.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a href="https://github.com/ayeshag7">github.com/ayeshag7</a>
+    <span>Last updated December 2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
